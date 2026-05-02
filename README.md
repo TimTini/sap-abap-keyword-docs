@@ -1,6 +1,6 @@
 # SAP ABAP Keyword Documentation (Cloud) — mirror AI-ready
 
-Tham khảo cùng pipeline với [`coupa-compass-integration-docs`](../coupa-compass-integration-docs): fetch → `documents.jsonl` → (tuỳ chọn) semantic index → query JSON cho agent.
+Pipeline: **fetch** → `documents.jsonl` → (tuỳ chọn) **semantic index** → query JSON cho agent.
 
 **nguồn:** [ABAP Keyword Documentation — SAP Help (en-US)](https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/ABENABAP.html)
 
@@ -16,7 +16,7 @@ Tham khảo cùng pipeline với [`coupa-compass-integration-docs`](../coupa-com
 
 ---
 
-## Cấu trúc thư mục (giống Coupa)
+## Cấu trúc thư mục
 
 | Đường dẫn | Mô tả |
 |-----------|--------|
@@ -24,7 +24,7 @@ Tham khảo cùng pipeline với [`coupa-compass-integration-docs`](../coupa-com
 | `scripts/query_abap_corpus.py` | Tra cứu **keyword** trên `documents.jsonl` (không cần GPU) |
 | `scripts/build_semantic_index.py` | Chunk + embedding → `output/semantic-search/` |
 | `scripts/query_semantic_search.py` | Query semantic (định dạng người đọc) |
-| `scripts/sap_abap_doc_search.py` | Query semantic — **JSON** cho agent (như `coupa_doc_search.py`) |
+| `scripts/sap_abap_doc_search.py` | Query semantic — **JSON** cho agent |
 | `output/defaultJsonTree.js` | File cây (tải khi fetch) |
 | `output/raw-html/` | HTML gốc từng trang |
 | `output/article-html/` | HTML ghép từ UI5 model |
@@ -80,7 +80,7 @@ python scripts/query_abap_corpus.py --object ABAPDELETE_ITAB
 
 ---
 
-## Semantic search (local) — như Coupa
+## Semantic search (local)
 
 ### 1) Build index
 
@@ -105,22 +105,22 @@ Artifacts: `output/semantic-search/chunks.jsonl`, `embeddings.npy`, `index-meta.
 python scripts/query_semantic_search.py "internal table delete row" --index-dir output/semantic-search --top-k 5
 ```
 
-### 3) Query JSON (agent / Cursor / Claude / Codex)
+### 3) Query JSON (stdout — tích hợp script/agent)
 
 ```powershell
 python scripts/sap_abap_doc_search.py "RAP behavior definition" --index-dir output/semantic-search --top-k 8
 python scripts/sap_abap_doc_search.py "OData RAP" --format text --top-k 5
 ```
 
-Có thể **thay** bằng script trong `coupa-compass-integration-docs` nếu đã quen — chỉ cần `--documents-jsonl` / `--index-dir` trỏ đúng file ABAP.
+Tham số `--documents-jsonl` và `--index-dir` trỏ tới `output/documents.jsonl` và `output/semantic-search/` của repo này.
 
 ---
 
 ## Share qua Git
 
-Xem mục đã mô tả trong repo: **`output/` thường gitignore** (mirror lớn). Người clone chạy lại `fetch_sap_abap_docs.py`.
+**`output/`** thường nằm trong `.gitignore` (mirror lớn). Sau khi clone cần chạy lại `fetch_sap_abap_docs.py` để tái tạo corpus.
 
-**Skill:** `SKILL.md` — copy vào `.cursor/skills/sap-abap-keyword-docs/` hoặc `~/.agents/skills/`.
+File **`SKILL.md`** hướng dẫn agent đọc corpus trước khi trả lời kỹ thuật — đặt/ghi chú theo cách phù hợp với môi trường của bạn (vd thư mục skills/rules của editor hoặc agent).
 
 ---
 

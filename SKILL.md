@@ -26,7 +26,7 @@ If `output/` is missing: clone did not include generated files — run the fetch
    python scripts/query_abap_corpus.py --object ABAPSELECT_SINGLE
    ```
 
-   Run from repository root (`sap-abap-keyword-docs/`), or pass `--documents-jsonl /path/to/output/documents.jsonl`.
+   Run from this repository root, or pass `--documents-jsonl /path/to/output/documents.jsonl`.
 
 2. Base answers on snippets from returned rows or the referenced `.md` files — do not invent statement syntax not supported by those excerpts.
 
@@ -34,7 +34,7 @@ If `output/` is missing: clone did not include generated files — run the fetch
 
 4. If nothing matches: say the mirror has no hit; optional general-knowledge answer must be labeled **not verified against mirror**.
 
-## Optional semantic search (same stack as `coupa-compass-integration-docs`)
+## Optional semantic search (local embeddings)
 
 1. `pip install -r requirements-semantic.txt`
 2. `python scripts/build_semantic_index.py` (writes `output/semantic-search/`)
@@ -48,10 +48,9 @@ If `output/` is missing: clone did not include generated files — run the fetch
 
 For Vietnamese queries, rebuild index with `--model-multilingual` on `build_semantic_index.py`.
 
-## Install as Cursor / Claude skill
+## Using this file as a skill / rule
 
-- **Cursor (project):** symlink or copy this folder to `.cursor/skills/sap-abap-keyword-docs/`.
-- **Universal agents folder:** copy this folder to `%USERPROFILE%\.agents\skills\sap-abap-keyword-docs\`.
+Copy or symlink this folder so your editor or agent loads `SKILL.md` (exact mechanism depends on the product — see its docs for “skills”, “rules”, or “project context”).
 
 ---
 

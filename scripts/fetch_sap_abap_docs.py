@@ -28,7 +28,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-# --- copied helpers (Coupa-style markdown) ---------------------------------
+# --- markdown / HTML helpers -----------------------------------------------
 
 DEFAULT_DOC_BASE = "https://help.sap.com/doc/abapdocu_cp_index_htm/CLOUD/en-US/"
 TREE_JS_NAME = "defaultJsonTree.js"

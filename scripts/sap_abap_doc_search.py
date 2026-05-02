@@ -2,7 +2,7 @@ from __future__ import annotations
 
 """
 Tra cứu tài liệu ABAP mirror (semantic index local). Mặc định in JSON ra stdout
-cho Cursor / Claude / Codex — cùng pattern với coupa-compass-integration-docs/scripts/coupa_doc_search.py
+JSON ra stdout — dùng cho agent hoặc pipeline tự động.
 
 Cần: pip install -r requirements-semantic.txt && python scripts/build_semantic_index.py
 """

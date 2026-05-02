@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 """
-Cùng pipeline với coupa-compass-integration-docs: chunk documents.jsonl + embedding.
-Chunk có thêm field `object` (ID trang ABAP) để trích dẫn.
+Chunk `documents.jsonl` + embedding (sentence-transformers).
+Mỗi chunk có thêm field `object` (ID trang ABAP) để trích dẫn.
 """
 
 import argparse
