@@ -1,0 +1,3 @@
+# Optional: semantic index + embedding search (heavy; install after fetch when needed)
+numpy
+sentence-transformers

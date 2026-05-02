@@ -34,9 +34,19 @@ If `output/` is missing: clone did not include generated files — run the fetch
 
 4. If nothing matches: say the mirror has no hit; optional general-knowledge answer must be labeled **not verified against mirror**.
 
-## Optional semantic search
+## Optional semantic search (same stack as `coupa-compass-integration-docs`)
 
-Build embeddings from `output/documents.jsonl` with any chunk + embedding pipeline you use (e.g. `sentence-transformers`), then query top‑k chunks before answering.
+1. `pip install -r requirements-semantic.txt`
+2. `python scripts/build_semantic_index.py` (writes `output/semantic-search/`)
+3. **Agent-friendly JSON:**
+
+   ```bash
+   python scripts/sap_abap_doc_search.py "your question" --top-k 8
+   ```
+
+   Each hit includes `object` (SAP page id), `url`, `title`, `toc_path`, `text` chunk.
+
+For Vietnamese queries, rebuild index with `--model-multilingual` on `build_semantic_index.py`.
 
 ## Install as Cursor / Claude skill
 

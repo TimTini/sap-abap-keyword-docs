@@ -9,5 +9,4 @@ venv/
 .env
 *.log
 
-# Optional local semantic index (build elsewhere if needed)
-/semantic-search/
+# semantic index lives under output/semantic-search/ (ignored with /output/)
