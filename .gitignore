@@ -1,0 +1,13 @@
+# Generated mirror (~5k pages, hundreds of MB) — regenerate locally:
+#   python scripts/fetch_sap_abap_docs.py --output-dir output --workers 8
+/output/
+
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.log
+
+# Optional local semantic index (build elsewhere if needed)
+/semantic-search/
